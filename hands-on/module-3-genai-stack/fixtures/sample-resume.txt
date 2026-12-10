@@ -1,0 +1,3 @@
+Jane Developer
+Experience: Built APIs with Node.js and TypeScript for 4 years.
+Also worked with React and PostgreSQL. Familiar with Docker.

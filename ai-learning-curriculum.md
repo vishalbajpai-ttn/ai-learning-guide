@@ -18,15 +18,36 @@
 
 1. [Visual learning map](#visual-learning-map)
 2. [Module 0 — Environment & mental models](#module-0--environment--mental-models)
+   - [Definitions](#definitions)
+   - [Quiz](#quiz--module-0)
 3. [Module 1 — LLM fundamentals](#module-1--llm-fundamentals)
+   - [Definitions](#definitions-1)
+   - [Quiz](#quiz--module-1)
 4. [Module 2 — Prompt engineering](#module-2--prompt-engineering)
+   - [Definitions](#definitions-2)
+   - [Quiz](#quiz--module-2)
 5. [Module 3 — TypeScript GenAI stack](#module-3--typescript-genai-stack)
+   - [Definitions](#definitions-3)
+   - [Quiz](#quiz--module-3)
 6. [Module 4 — RAG (D1–D13)](#module-4--retrieval-augmented-generation-rag-d1d13)
+   - [Terms — D1](#terms) · [D2](#terms-1) · [D3](#terms-2) · [D4](#terms-3) · [D5](#terms-4) · [D6](#terms-5) · [D7](#terms-6)
+   - [Terms — D8](#terms-7) · [D9](#terms-8) · [D10](#terms-9) · [D11](#terms-10) · [D12](#terms-11) · [D13](#terms-12)
+   - [Quiz](#quiz--module-4)
 7. [Module 5 — Agents & orchestration](#module-5--agents--orchestration)
+   - [Definitions](#definitions-4)
+   - [Quiz](#quiz--module-5)
 8. [Module 6 — Model Context Protocol (MCP)](#module-6--model-context-protocol-mcp)
+   - [Definitions](#definitions-5)
+   - [Quiz](#quiz--module-6)
 9. [Module 7 — Memory, context & local-first](#module-7--memory-context--local-first)
+   - [Definitions](#definitions-6)
+   - [Quiz](#quiz--module-7)
 10. [Module 8 — Production, observability & ethics](#module-8--production-observability--ethics)
+    - [Definitions](#definitions-7)
+    - [Quiz](#quiz--module-8)
 11. [Module 9 — Optional extensions](#module-9--optional-extensions)
+    - [Definitions](#definitions-8)
+    - [Quiz](#quiz--module-9)
 12. [Capstone projects](#capstone-projects)
 13. [Stack reference (Chroma-first)](#stack-reference-chroma-first)
 14. [Learning resources](#learning-resources)
@@ -348,7 +369,7 @@ await client.chat.completions.create({
 
 **JSON mode.** Generation constrained to a JSON schema, via Ollama's `format` field or a schema written in the prompt, then checked with Zod. Example: `format` requires an object with an integer field `days`.
 
-**Role + rubric.** The system message names the reviewer's job and the checks; the user message holds the thing being graded. Example: "Score 1 only if the answer states a number of days and cites a chunk id."
+**Role + rubric.** Tell the model it is a grader in the system message, list pass/fail checks there too, and put only the answer (or output) to grade in the user message. Example: "Score 1 only if the answer states a number of days and cites a chunk id."
 
 **Prompt hash.** A hash of the exact template, stored with its version and the sampling settings, so a later run can be tied to the words that produced it. Example: a log line with `promptId: refund-extract`, `version: 3`, `sha256: ab12…`, and `temperature: 0`.
 

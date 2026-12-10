@@ -23,7 +23,8 @@ This folder holds a self-paced **Generative AI developer** curriculum for engine
 
 1. Complete **Module 0** in the curriculum (Ollama, `llama3.2`, `nomic-embed-text`, Chroma).
 2. Follow the [weekly plan](./ai-learning-weekly-plan.md) day by day, or map modules to your own pace.
-3. Finish with the **RAG capstone** documented in the curriculum and built in `ai-rag-capstone`.
+3. Build **module labs** under [`hands-on/`](./hands-on/) (e.g. [Module 3](./hands-on/module-3-genai-stack/)).
+4. Finish with the **RAG capstone** documented in the curriculum (`ai-rag-capstone` — create separately when you start Module 4).
 
 ## Tracking progress
 
