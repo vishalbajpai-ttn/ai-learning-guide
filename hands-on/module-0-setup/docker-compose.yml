@@ -1,0 +1,13 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.3
+    container_name: module0-chroma
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - chroma-data:/chroma/chroma
+
+volumes:
+  chroma-data:
