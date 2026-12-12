@@ -26,7 +26,7 @@ Single map of **every module's hands-on work**: which days to do, what to build,
 | 1 — LLM fundamentals | [module-1-llm-fundamentals](./module-1-llm-fundamentals/) | D06–D15 | [Week 2](../ai-learning-weekly-plan.md#week-2--tokens-api-first-ts-client-module-0-1), [Week 3](../ai-learning-weekly-plan.md#week-3--context-sampling-failures-module-1) | 🟢 |
 | 2 — Prompt engineering | [module-2-prompt-engineering](./module-2-prompt-engineering/) | D16–D20 | [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2) | 🟢 |
 | 3 — TypeScript GenAI stack | [module-3-genai-stack](./module-3-genai-stack/) | D21–D25 | [Week 5](../ai-learning-weekly-plan.md#week-5--streaming-providers-cli-module-3) | 🟢 |
-| 4 — RAG (D1–D13) | `module-4-rag` → 🏁 `ai-rag-capstone` | D26–D55 | Weeks 6–11 | ⚪ 🏁 |
+| 4 — RAG (D1–D13) | [module-4-rag](./module-4-rag/) → 🏁 `ai-rag-capstone` | D26–D55 | Weeks 6–11 | 🟢 🏁 |
 | 5 — Agents & orchestration | `module-5-agents` | D56–D62 | [Week 12](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5), [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6) | ⚪ 🏁 |
 | 6 — Model Context Protocol (MCP) | `module-6-mcp` | D63–D67 | [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6), [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ |
 | 7 — Memory, context & local-first | `module-7-memory` | D68–D70 | [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ 🏁 |
@@ -94,9 +94,9 @@ Folder: [module-3-genai-stack](./module-3-genai-stack/) · Syllabus: [Module 3](
 
 Code exists for all five days; tick a day only after you can demo it (`npm run chat`, `npm test`, `npm run test:integration`).
 
-## Module 4 — RAG (D1–D13) ⚪ 🏁
+## Module 4 — RAG (D1–D13) 🟢 🏁
 
-Folder: `module-4-rag/` for experiments, integrating into 🏁 **`ai-rag-capstone`** · Syllabus: [Module 4](../ai-learning-curriculum.md#module-4--retrieval-augmented-generation-rag-d1d13) · Schedule: Weeks 6–11 ([W6](../ai-learning-weekly-plan.md#week-6--corpus-loaders-chunking-baseline-module-4), [W7](../ai-learning-weekly-plan.md#week-7--embed--chroma-index-module-4), [W8](../ai-learning-weekly-plan.md#week-8--retrieve--prompt-assembly-module-4), [W9](../ai-learning-weekly-plan.md#week-9--generate--hybrid-intro-module-4), [W10](../ai-learning-weekly-plan.md#week-10--filters--eval-harness-module-4), [W11](../ai-learning-weekly-plan.md#week-11--ops--capstone-api-v1-module-4))
+Folder: [module-4-rag](./module-4-rag/) for experiments, integrating into 🏁 **`ai-rag-capstone`** · Run guide: [module README](./module-4-rag/README.md) · Syllabus: [Module 4](../ai-learning-curriculum.md#module-4--retrieval-augmented-generation-rag-d1d13) · Schedule: Weeks 6–11 ([W6](../ai-learning-weekly-plan.md#week-6--corpus-loaders-chunking-baseline-module-4), [W7](../ai-learning-weekly-plan.md#week-7--embed--chroma-index-module-4), [W8](../ai-learning-weekly-plan.md#week-8--retrieve--prompt-assembly-module-4), [W9](../ai-learning-weekly-plan.md#week-9--generate--hybrid-intro-module-4), [W10](../ai-learning-weekly-plan.md#week-10--filters--eval-harness-module-4), [W11](../ai-learning-weekly-plan.md#week-11--ops--capstone-api-v1-module-4))
 
 | ☐ | Day | Hands-on deliverable (short) |
 |---|-----|------------------------------|

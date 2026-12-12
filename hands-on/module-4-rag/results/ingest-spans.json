@@ -1,0 +1,43 @@
+[
+  {
+    "traceId": "7f04b2d8-da91-46cf-9dd3-abcc0efea667",
+    "span": "load",
+    "durationMs": 35,
+    "attrs": {
+      "path": "/Users/vishalbajpai/Documents/projects/learning/AI-learning/hands-on/module-4-rag/fixtures/corpus/billing-guide.html"
+    }
+  },
+  {
+    "traceId": "7f04b2d8-da91-46cf-9dd3-abcc0efea667",
+    "span": "load",
+    "durationMs": 3,
+    "attrs": {
+      "path": "/Users/vishalbajpai/Documents/projects/learning/AI-learning/hands-on/module-4-rag/fixtures/corpus/handbook.md"
+    }
+  },
+  {
+    "traceId": "7f04b2d8-da91-46cf-9dd3-abcc0efea667",
+    "span": "load",
+    "durationMs": 680,
+    "attrs": {
+      "path": "/Users/vishalbajpai/Documents/projects/learning/AI-learning/hands-on/module-4-rag/fixtures/corpus/policy.pdf"
+    }
+  },
+  {
+    "traceId": "7f04b2d8-da91-46cf-9dd3-abcc0efea667",
+    "span": "embed",
+    "durationMs": 9,
+    "attrs": {
+      "chunks": 19
+    }
+  },
+  {
+    "traceId": "7f04b2d8-da91-46cf-9dd3-abcc0efea667",
+    "span": "upsert",
+    "durationMs": 150,
+    "attrs": {
+      "collection": "corpus_v1",
+      "chunks": 19
+    }
+  }
+]

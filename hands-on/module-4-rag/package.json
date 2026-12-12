@@ -1,0 +1,37 @@
+{
+  "name": "module-4-rag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx scripts/ingest.ts",
+    "ask": "tsx scripts/ask.ts",
+    "server": "tsx scripts/server.ts",
+    "baseline": "tsx scripts/baseline.ts",
+    "eval": "tsx scripts/eval.ts",
+    "eval:gate": "tsx scripts/eval-gate.ts",
+    "eval:chunking": "tsx scripts/compare-chunking.ts",
+    "eval:topk": "tsx scripts/sweep-topk.ts",
+    "eval:distance": "tsx scripts/compare-distance.ts",
+    "profile": "tsx scripts/profile.ts",
+    "make:pdf": "node scripts/make-pdf-fixture.mjs",
+    "test": "vitest run",
+    "test:integration": "RUN_MODULE4_INTEGRATION=1 vitest run tests/rag.integration.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.10",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

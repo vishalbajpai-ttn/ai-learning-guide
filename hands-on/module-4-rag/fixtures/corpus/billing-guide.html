@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Billing Guide</title>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="/">Home</a> <a href="/pricing">Pricing</a> <a href="/docs">Docs</a>
+    <span class="cookie-banner">We value your privacy. Accept all cookies to continue browsing this site.</span>
+  </nav>
+  <header>
+    <form action="/search"><input name="q" placeholder="Search the docs" /></form>
+  </header>
+
+  <main>
+    <h1>Acme Billing Guide</h1>
+    <p>This guide explains invoicing, payments, and billing error codes for Acme workspaces.</p>
+
+    <h2>Invoices and Payment Terms</h2>
+    <p>Invoices are issued on the first day of each billing cycle and are due within 30 days, known as Net 30 terms. Invoice numbers use the format INV-2026-XXXX, where XXXX is a zero-padded sequence number. Every invoice lists the plan, seats, taxes, and any credits applied.</p>
+    <p>Late payments incur a 1.5% monthly fee. The fee is applied only after the grace period ends, never during it. Annual invoices are issued in full at the start of the year. Receipts are emailed after every successful payment to the billing contact on the account.</p>
+
+    <h2>Payment Methods</h2>
+    <p>We accept Visa, Mastercard, and American Express cards. SEPA transfers take 5 business days to clear, and the plan stays active while a SEPA payment is pending. SEPA details are shown on the first invoice for European billing accounts.</p>
+    <p>Direct debit is available for annual plans over $500. Purchase orders are accepted only on Enterprise plans. Adding a payment method requires a $0 authorisation hold that is released within 24 hours.</p>
+
+    <h2>Failed Payments and Grace Period</h2>
+    <p>Failed card payments are retried up to 3 times over 7 days before the workspace is restricted. The grace period is 10 days after the invoice due date. During the grace period all features remain available and no late fee is charged.</p>
+    <p>If payment still fails after the grace period, the workspace becomes read-only until the balance is cleared. Data is never deleted during a payment restriction. Restored access takes effect within 15 minutes of a successful payment.</p>
+
+    <h2>Taxes</h2>
+    <p>VAT is charged at 20% when no valid VAT ID is supplied for EU businesses. Businesses with a valid VAT ID are charged 0% VAT under the reverse charge mechanism. Tax exemption certificates are reviewed within 5 business days of submission.</p>
+    <p>Tax rates are determined by the billing country on the account. Changing the billing country applies from the next invoice, never retroactively. US sales tax is collected in states where Acme has nexus.</p>
+
+    <h2>Billing Error Codes</h2>
+    <p>Error PAY-402 means the card was declined for insufficient funds. Error PAY-410 means the card on file has expired and must be replaced before the next retry. Error PAY-429 means the payment gateway rate limit was reached; wait 60 seconds and retry.</p>
+    <p>The standard product SKU WIDGET-PRO-49 is Widget Pro priced at $49. The add-on SKU SHIELDCARE-06 enables ShieldCare accidental damage cover in the store. SKUs quoted in support tickets always appear in invoices exactly as listed here.</p>
+  </main>
+
+  <footer>
+    <p>Copyright 2026 Acme Ltd. All rights reserved. Privacy Policy Terms of Service.</p>
+    <p>Subscribe to the Acme newsletter for product updates and offers.</p>
+  </footer>
+</body>
+</html>
