@@ -1,0 +1,29 @@
+{
+  "name": "module-2-prompt-engineering",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fewshot:extract": "tsx scripts/fewshot-extract.ts",
+    "cot:scratchpad": "tsx scripts/cot-scratchpad.ts",
+    "json:retry": "tsx scripts/json-zod-retry.ts",
+    "rubric:grade": "tsx scripts/rubric-grader.ts",
+    "prompts:versions": "tsx scripts/prompt-versions.ts",
+    "test": "vitest run",
+    "test:integration": "RUN_MODULE2_INTEGRATION=1 vitest run tests/prompts.integration.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

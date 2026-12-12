@@ -24,7 +24,7 @@ Single map of **every module's hands-on work**: which days to do, what to build,
 |--------|------------|------|-------|--------|
 | 0 — Environment & mental models | [module-0-setup](./module-0-setup/) | D01–D10 | [Week 1](../ai-learning-weekly-plan.md#week-1--ollama-chroma-repo-scaffold-module-0), [Week 2](../ai-learning-weekly-plan.md#week-2--tokens-api-first-ts-client-module-0-1) | 🟢 |
 | 1 — LLM fundamentals | [module-1-llm-fundamentals](./module-1-llm-fundamentals/) | D06–D15 | [Week 2](../ai-learning-weekly-plan.md#week-2--tokens-api-first-ts-client-module-0-1), [Week 3](../ai-learning-weekly-plan.md#week-3--context-sampling-failures-module-1) | 🟢 |
-| 2 — Prompt engineering | `module-2-prompt-engineering` | D16–D20 | [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2) | ⚪ |
+| 2 — Prompt engineering | [module-2-prompt-engineering](./module-2-prompt-engineering/) | D16–D20 | [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2) | 🟢 |
 | 3 — TypeScript GenAI stack | [module-3-genai-stack](./module-3-genai-stack/) | D21–D25 | [Week 5](../ai-learning-weekly-plan.md#week-5--streaming-providers-cli-module-3) | 🟢 |
 | 4 — RAG (D1–D13) | `module-4-rag` → 🏁 `ai-rag-capstone` | D26–D55 | Weeks 6–11 | ⚪ 🏁 |
 | 5 — Agents & orchestration | `module-5-agents` | D56–D62 | [Week 12](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5), [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6) | ⚪ 🏁 |
@@ -68,9 +68,9 @@ Folder: [module-1-llm-fundamentals](./module-1-llm-fundamentals/) · Syllabus: [
 
 (D06–D10 above are shared with Module 0.)
 
-## Module 2 — Prompt engineering ⚪
+## Module 2 — Prompt engineering 🟢
 
-Folder: `module-2-prompt-engineering/` · Syllabus: [Module 2](../ai-learning-curriculum.md#module-2--prompt-engineering) · Schedule: [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2)
+Folder: [module-2-prompt-engineering](./module-2-prompt-engineering/) · Syllabus: [Module 2](../ai-learning-curriculum.md#module-2--prompt-engineering) · Schedule: [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2)
 
 | ☐ | Day | Hands-on deliverable (short) |
 |---|-----|------------------------------|

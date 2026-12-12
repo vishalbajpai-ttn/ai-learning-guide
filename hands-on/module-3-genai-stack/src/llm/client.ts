@@ -94,13 +94,15 @@ export type CompleteOptions = {
   temperature?: number;
   maxOutputTokens?: number;
   abortSignal?: AbortSignal;
+  /** Test seam: inject a mock model instead of env provider. */
+  model?: LanguageModel;
 };
 
 export async function complete(options: CompleteOptions): Promise<{
   text: string;
   modelId: string;
 }> {
-  const model = createLanguageModel();
+  const model = options.model ?? createLanguageModel();
   const modelId =
     env.LLM_PROVIDER === "ollama" ? env.OLLAMA_MODEL : env.OPENAI_MODEL;
   const signal = requestAbortSignal(options.abortSignal);
@@ -144,12 +146,14 @@ export type StreamChatOptions = {
   maxOutputTokens?: number;
   abortSignal?: AbortSignal;
   onToken?: (token: string) => void;
+  /** Test seam: inject a mock model instead of env provider. */
+  model?: LanguageModel;
 };
 
 export async function streamChat(
   options: StreamChatOptions,
 ): Promise<{ modelId: string }> {
-  const model = createLanguageModel();
+  const model = options.model ?? createLanguageModel();
   const modelId =
     env.LLM_PROVIDER === "ollama" ? env.OLLAMA_MODEL : env.OPENAI_MODEL;
   const signal = requestAbortSignal(options.abortSignal);

@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { z } from "zod";
 
-const envSchema = z
+export const envSchema = z
   .object({
     LLM_PROVIDER: z.enum(["ollama", "openai"]).default("ollama"),
     OLLAMA_HOST: z.string().url().default("http://127.0.0.1:11434"),

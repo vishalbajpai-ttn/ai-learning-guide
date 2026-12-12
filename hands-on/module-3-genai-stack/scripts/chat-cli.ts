@@ -23,31 +23,62 @@ async function runTurn(
 }
 
 async function main(): Promise<void> {
-  const controller = new AbortController();
+  // One controller per turn: Ctrl-C cancels only the in-flight reply,
+  // so interactive chat can continue with the next question.
+  let active: AbortController | undefined;
+  let rl: ReturnType<typeof readline.createInterface> | undefined;
+
   const onSigint = () => {
-    if (!controller.signal.aborted) {
+    if (active && !active.signal.aborted) {
       process.stderr.write("\n(cancelled)\n");
-      controller.abort();
+      active.abort();
+    } else {
+      rl?.close();
     }
   };
   process.on("SIGINT", onSigint);
 
   try {
     if (oneShot) {
+      const controller = new AbortController();
+      active = controller;
       await runTurn(oneShot, controller.signal);
       return;
     }
 
-    const rl = readline.createInterface({ input, output });
+    rl = readline.createInterface({ input, output });
     process.stderr.write(
       "Streaming chat (Ollama by default). Ctrl-C to cancel a reply. Empty line to exit.\n",
     );
 
-    while (!controller.signal.aborted) {
-      const line = await rl.question("\nyou: ");
+    for (;;) {
+      let line: string;
+      try {
+        line = await rl.question("\nyou: ");
+      } catch {
+        break; // readline closed by Ctrl-C at the prompt
+      }
       const prompt = line.trim();
       if (!prompt) break;
-      await runTurn(prompt, controller.signal);
+
+      const controller = new AbortController();
+      active = controller;
+      try {
+        await runTurn(prompt, controller.signal);
+      } catch (error) {
+        const mapped = mapToLlmError(error);
+        if (controller.signal.aborted) {
+          process.stderr.write("(reply cancelled)\n");
+          continue;
+        }
+        if (mapped.code === "timeout") {
+          process.stderr.write("(request timed out)\n");
+          continue;
+        }
+        throw mapped;
+      } finally {
+        active = undefined;
+      }
     }
     rl.close();
   } catch (error) {

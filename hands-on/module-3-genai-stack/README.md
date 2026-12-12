@@ -71,6 +71,8 @@ npm run typecheck
 | Layer | Command | Needs Ollama |
 |-------|---------|--------------|
 | Zod + JSON parser | `npm test` → `resumeExtractor.test.ts`, `resumeSchema.test.ts` | No |
+| AbortSignal (merge + mock stream) | `npm test` → `abortSignals.test.ts` | No |
+| Env schema (startup validation) | `npm test` → `envSchema.test.ts` | No |
 | End-to-end extract | `npm run extract:resume:fixture` | Yes |
 | Integration in Vitest | `npm run test:integration` | Yes |
 
@@ -87,18 +89,21 @@ src/llm/resumeExtractor.ts
 src/prompts/resumeSkills.ts
 scripts/chat-cli.ts
 scripts/extract-resume.ts
+tests/                     # unit (mock/no network) + opt-in live integration
+results/                   # verified run evidence (module-3-evidence.md)
 ```
 
 ## Checklist (D21–D25)
 
 | # | Exercise | Done when… |
 |---|----------|------------|
-| 1 | Streaming CLI chat | `npm run chat` streams tokens |
-| 2 | AbortSignal | Ctrl-C stops generation |
-| 3 | Typed env + provider | `LLM_PROVIDER` switch; invalid env fails at startup |
-| 4 | Resume extractor | Zod skills array (trim, dedupe, allow `[]`) |
-| 5 | Usage log | stderr JSON per call, no raw prompts |
-| 6 | Error taxonomy | Retries on timeout/429 only; `npm test` passes |
+| D21 | Streaming CLI chat | `npm run chat` streams tokens (usage line on stderr) |
+| D22 | AbortSignal | Ctrl-C cancels the current reply only (chat continues); `tests/abortSignals.test.ts` proves no tokens arrive after abort on a delayed mock stream |
+| D23 | Typed env + provider | `LLM_PROVIDER` switch; `tests/envSchema.test.ts` proves openai-without-key and out-of-range temperatures are rejected at startup |
+| D24 | Resume extractor | Zod skills array (trim, dedupe, allow `[]`); `llm_usage` stderr line per call, no raw prompts |
+| D25 | Error taxonomy | Retries on timeout/429 only; `npm test` passes |
+
+Verified outputs: [results/module-3-evidence.md](./results/module-3-evidence.md).
 
 ## References
 
