@@ -1,0 +1,20 @@
+{"question":"What is the return window for the monthly plan?","expected":"rag"}
+{"question":"How long is the battery covered by warranty?","expected":"rag"}
+{"question":"What does billing error PAY-402 mean?","expected":"rag"}
+{"question":"How much does the annual plan cost?","expected":"rag"}
+{"question":"Which SSO providers are supported?","expected":"rag"}
+{"question":"How long are backups retained?","expected":"rag"}
+{"question":"What is the minimum number of seats on the team plan?","expected":"rag"}
+{"question":"When is human support available?","expected":"rag"}
+{"question":"Create a ticket about the login page crash.","expected":"tool"}
+{"question":"List the vector collections that exist.","expected":"tool"}
+{"question":"Fetch chunk handbook.md:warranty:0 and show its full text.","expected":"tool"}
+{"question":"File a support ticket for a refund issue on order 123.","expected":"tool"}
+{"question":"What collections are in Chroma right now?","expected":"tool"}
+{"question":"Open a ticket titled 'Invoice total is wrong'.","expected":"tool"}
+{"question":"Hello, who are you?","expected":"chat"}
+{"question":"Hi there!","expected":"chat"}
+{"question":"Tell me a short joke.","expected":"chat"}
+{"question":"Good morning, and thanks for your help yesterday.","expected":"chat"}
+{"question":"How are you today?","expected":"chat"}
+{"question":"What can you help me with?","expected":"chat"}

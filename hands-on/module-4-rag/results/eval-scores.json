@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-12T15:40:09.413Z",
+  "date": "2026-12-12T16:04:38.652Z",
   "answered": 52,
   "recallAt5": 0.9615384615384616,
   "recallAt8": 0.9807692307692307,
   "mrr": 0.9450549450549451,
   "faithfulness": 0.4666666666666667,
-  "answerPassRate": 0.9333333333333333,
+  "answerPassRate": 1,
   "judged": 15,
   "refusalRate": 1,
   "negatives": 6

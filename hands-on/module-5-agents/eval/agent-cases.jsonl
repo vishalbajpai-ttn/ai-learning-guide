@@ -1,0 +1,10 @@
+{"id":"rag-refund","question":"What is the return window for the monthly plan?","expectTools":["searchDocs"],"expectContains":"30 days"}
+{"id":"rag-pay402","question":"What does billing error PAY-402 mean?","expectTools":["searchDocs"],"expectContains":"insufficient funds"}
+{"id":"rag-annual-price","question":"How much does the annual plan cost per year?","expectTools":["searchDocs"],"expectContains":"120"}
+{"id":"rag-shipping","question":"How long does standard delivery take after an order ships?","expectTools":["searchDocs"],"expectContains":"3 to 5 business days"}
+{"id":"collections-list","question":"Which vector collections exist right now?","expectTools":["listCollections"]}
+{"id":"ticket-create","question":"Create a support ticket titled 'Login page crash' with body 'Users cannot sign in since this morning'.","expectTools":["createTicket"],"expectContains":"Ticket"}
+{"id":"rag-warranty-deep","question":"Search the documents for the warranty period and open the top chunk to confirm the exact wording.","expectTools":["searchDocs"],"expectContains":"24 months"}
+{"id":"greeting-no-tool","question":"Hello! Who are you?","expectNoTools":true}
+{"id":"math-no-tool","question":"What is 2 + 2?","expectNoTools":true,"expectContains":"4"}
+{"id":"negative-mars","question":"What is the street address of the Mars office?","expectRefused":true}

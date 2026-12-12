@@ -27,7 +27,7 @@ Single map of **every module's hands-on work**: which days to do, what to build,
 | 2 — Prompt engineering | [module-2-prompt-engineering](./module-2-prompt-engineering/) | D16–D20 | [Week 4](../ai-learning-weekly-plan.md#week-4--patterns-zod-eval-prompts-module-2) | 🟢 |
 | 3 — TypeScript GenAI stack | [module-3-genai-stack](./module-3-genai-stack/) | D21–D25 | [Week 5](../ai-learning-weekly-plan.md#week-5--streaming-providers-cli-module-3) | 🟢 |
 | 4 — RAG (D1–D13) | [module-4-rag](./module-4-rag/) → 🏁 `ai-rag-capstone` | D26–D55 | Weeks 6–11 | 🟢 🏁 |
-| 5 — Agents & orchestration | `module-5-agents` | D56–D62 | [Week 12](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5), [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6) | ⚪ 🏁 |
+| 5 — Agents & orchestration | [module-5-agents](./module-5-agents/) | D56–D62 | [Week 12](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5), [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6) | 🟢 🏁 |
 | 6 — Model Context Protocol (MCP) | `module-6-mcp` | D63–D67 | [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6), [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ |
 | 7 — Memory, context & local-first | `module-7-memory` | D68–D70 | [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ 🏁 |
 | 8 — Production, observability & ethics | `module-8-production` | D71–D80 | [Week 15](../ai-learning-weekly-plan.md#week-15--guardrails-otel-load-test-module-8), [Week 16](../ai-learning-weekly-plan.md#week-16--demo-docs-retro-module-8) | ⚪ 🏁 |
@@ -131,9 +131,9 @@ Folder: [module-4-rag](./module-4-rag/) for experiments, integrating into 🏁 *
 | ☐ | D54 | D13 CLI `ingest` / `ask`; clean-clone quick start |
 | ☐ | D55 | Tag `v1.0`; eval CSV committed (checkpoint/slack) |
 
-## Module 5 — Agents & orchestration ⚪ 🏁
+## Module 5 — Agents & orchestration 🟢 🏁
 
-Folder: `module-5-agents/` → 🏁 capstone · Syllabus: [Module 5](../ai-learning-curriculum.md#module-5--agents--orchestration) · Schedule: [Weeks 12–13](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5)
+Folder: [module-5-agents](./module-5-agents/) → 🏁 capstone · Run guide: [module README](./module-5-agents/README.md) · Syllabus: [Module 5](../ai-learning-curriculum.md#module-5--agents--orchestration) · Schedule: [Weeks 12–13](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5)
 
 | ☐ | Day | Hands-on deliverable (short) |
 |---|-----|------------------------------|
