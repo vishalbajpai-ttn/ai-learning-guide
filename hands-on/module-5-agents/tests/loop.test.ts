@@ -2,10 +2,11 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { resumeAgent, runAgent, trimContext } from "../src/agent/loop.js";
 import { loadCheckpoint } from "../src/agent/checkpoint.js";
 import { AgentTimeoutError, MaxStepsError } from "../src/agent/errors.js";
-import { createTools } from "../src/agent/tools.js";
+import { createTools, ToolRegistry } from "../src/agent/tools.js";
 import type { ChatMessage, ChatResponse, ChatWithToolsFn } from "../src/llm/ollama.js";
 import type { StoredChunk } from "../src/ingest/chroma.js";
 
@@ -26,7 +27,7 @@ function scriptedChat(responses: ChatResponse[]) {
     i++;
     return response;
   };
-  return { fn, calls };
+  return { fn, calls: calls as ChatMessage[][] };
 }
 
 const toolCall = (name: string, args: Record<string, unknown>): ChatResponse => ({
@@ -117,7 +118,7 @@ describe("human-in-the-loop pause/resume (D58)", () => {
     const registry = createTools({ appendTicketFn });
     const dir = await mkdtemp(join(tmpdir(), "agent-cp-"));
     const checkpointPath = join(dir, "checkpoint.json");
-    const { fn } = scriptedChat([
+    const { fn, calls } = scriptedChat([
       toolCall("createTicket", { title: "Login crash", body: "Cannot sign in" }),
       final("Ticket created: Login crash"),
     ]);
@@ -133,7 +134,11 @@ describe("human-in-the-loop pause/resume (D58)", () => {
     const resumed = await resumeAgent(saved, true, { registry, chatFn: fn });
     expect(resumed.status).toBe("done");
     expect(appendTicketFn).toHaveBeenCalledTimes(1);
-    if (resumed.status === "done") expect(resumed.answer).toContain("Ticket created");
+    // Deterministic confirmation: exact tool-rendered text, no second model call.
+    if (resumed.status === "done") {
+      expect(resumed.answer).toBe('Ticket created and saved to results/tickets.jsonl: "Login crash"');
+    }
+    expect(calls).toHaveLength(1);
   });
 
   it("reports a rejected write to the model without executing it", async () => {
@@ -149,6 +154,28 @@ describe("human-in-the-loop pause/resume (D58)", () => {
     expect(resumed.status).toBe("done");
     expect(appendTicketFn).not.toHaveBeenCalled();
     expect(calls[1]!.some((m) => m.role === "tool" && m.content.includes("rejected"))).toBe(true);
+  });
+});
+
+describe("deterministic confirmations for write tools", () => {
+  it("short-circuits with confirm() text instead of a model paraphrase", async () => {
+    const registry = new ToolRegistry().register({
+      name: "saveNote",
+      description: "Save a note (write).",
+      schema: z.object({ text: z.string().min(1) }),
+      execute: async () => "note-42",
+      confirm: (args, result) => `Saved as ${result}: "${(args as { text: string }).text}"`,
+    });
+    const { fn, calls } = scriptedChat([
+      toolCall("saveNote", { text: "hello" }),
+      final("Saved your note as note-999 at https://example.com/notes/999"),
+    ]);
+    const result = await runAgent("Save a note saying hello", { registry, chatFn: fn });
+    expect(result.status).toBe("done");
+    if (result.status !== "done") return;
+    expect(result.answer).toBe('Saved as note-42: "hello"');
+    expect(calls).toHaveLength(1); // second scripted response never consumed
+    expect(result.trace.steps[0]!.finalAnswer).toBe(true);
   });
 });
 
