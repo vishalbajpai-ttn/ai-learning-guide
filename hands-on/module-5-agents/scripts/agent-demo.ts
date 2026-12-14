@@ -11,12 +11,12 @@ import { resultsDir, writeResult } from "./_shared.js";
 function traceLines(trace: AgentTrace): string[] {
   const lines: string[] = [];
   for (const step of trace.steps) {
-    if (step.finalAnswer) lines.push(`step ${step.step}: final answer`);
     for (const call of step.toolCalls) {
       lines.push(
         `step ${step.step}: ${call.name}(${JSON.stringify(call.args)}) -> ${call.needsApproval ? "NEEDS APPROVAL" : call.ok ? "ok" : `FAILED: ${call.error ?? ""}`} (${call.durationMs}ms)`,
       );
     }
+    if (step.finalAnswer) lines.push(`step ${step.step}: final answer`);
   }
   return lines;
 }

@@ -21,6 +21,13 @@ export type ToolDefinition = {
   schema: z.ZodTypeAny;
   approval?: boolean;
   execute: (args: unknown, ctx: ToolContext) => Promise<string>;
+  /**
+   * Deterministic final-answer renderer for write tools. When present, the
+   * loop short-circuits after a successful execution and uses this as the
+   * final answer — the model never paraphrases its own write result
+   * (paraphrasing is where invented ids/URLs/tool names crept in, measured live).
+   */
+  confirm?: (args: unknown, result: string) => string;
 };
 
 export class ToolRegistry {
@@ -167,5 +174,8 @@ export function createTools(deps: ToolDeps = {}): ToolRegistry {
         const path = await appendTicket({ title, body });
         return `Ticket created and saved to ${path}: "${title}"`;
       },
+      // The execute() return value already is the exact user-facing
+      // confirmation — the loop presents it verbatim, no model paraphrase.
+      confirm: (_args, result) => result,
     });
 }
