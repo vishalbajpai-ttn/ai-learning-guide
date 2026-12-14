@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "module6-tools": {
+      "command": "npx",
+      "args": ["tsx", "scripts/mcp-server.ts"],
+      "cwd": "/Users/vishalbajpai/Documents/projects/learning/AI-learning/hands-on/module-6-mcp"
+    }
+  }
+}
