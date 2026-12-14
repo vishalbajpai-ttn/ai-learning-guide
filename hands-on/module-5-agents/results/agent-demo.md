@@ -4,10 +4,10 @@
 
 Q: What is the return window for the monthly plan?
 
-A: The return window for the monthly plan is 30 days. After 30 days, returns are accepted only as store credit.
+A: The return window for the monthly plan is 30 days from the purchase date. After 30 days, returns are accepted only as store credit.
 
 ```text
-step 1: searchDocs({"query":"monthly plan return window","topK":"1"}) -> ok (3292ms)
+step 1: searchDocs({"query":"monthly plan return window","topK":"5"}) -> ok (160ms)
 step 2: final answer
 ```
 
@@ -15,13 +15,11 @@ step 2: final answer
 
 Q: Create a support ticket titled 'Login page crash' with body 'Users cannot sign in since this morning'.
 
-Paused before executing `createTicket` with args {"body":"Users cannot sign in since this morning","title":"Login page crash"} (checkpoint saved to results/checkpoint.json). Approving programmatically for the demo and resuming...
+Paused before executing `createTicket` with args {"title":"Login page crash","body":"Users cannot sign in since this morning"} (checkpoint saved to results/checkpoint.json). Approving programmatically for the demo and resuming...
 
-A: Ticket created: [createTicket:0] 
-
-To view the ticket, please refer to the ticket ID: [createTicket:0]
+A: Ticket created and saved to /Users/vishalbajpai/Documents/projects/learning/AI-learning/hands-on/module-5-agents/results/tickets.jsonl: "Login page crash"
 
 ```text
-step 1: createTicket({"body":"Users cannot sign in since this morning","title":"Login page crash"}) -> ok (3ms)
+step 1: createTicket({"title":"Login page crash","body":"Users cannot sign in since this morning"}) -> ok (4ms)
 step 1: final answer
 ```

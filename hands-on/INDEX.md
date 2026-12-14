@@ -28,7 +28,7 @@ Single map of **every module's hands-on work**: which days to do, what to build,
 | 3 — TypeScript GenAI stack | [module-3-genai-stack](./module-3-genai-stack/) | D21–D25 | [Week 5](../ai-learning-weekly-plan.md#week-5--streaming-providers-cli-module-3) | 🟢 |
 | 4 — RAG (D1–D13) | [module-4-rag](./module-4-rag/) → 🏁 `ai-rag-capstone` | D26–D55 | Weeks 6–11 | 🟢 🏁 |
 | 5 — Agents & orchestration | [module-5-agents](./module-5-agents/) | D56–D62 | [Week 12](../ai-learning-weekly-plan.md#week-12--react-loop-tools-module-5), [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6) | 🟢 🏁 |
-| 6 — Model Context Protocol (MCP) | `module-6-mcp` | D63–D67 | [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6), [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ |
+| 6 — Model Context Protocol (MCP) | [module-6-mcp](./module-6-mcp/) | D63–D67 | [Week 13](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6), [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | 🟢 |
 | 7 — Memory, context & local-first | `module-7-memory` | D68–D70 | [Week 14](../ai-learning-weekly-plan.md#week-14--chroma-mcp-summarization-module-6-7) | ⚪ 🏁 |
 | 8 — Production, observability & ethics | `module-8-production` | D71–D80 | [Week 15](../ai-learning-weekly-plan.md#week-15--guardrails-otel-load-test-module-8), [Week 16](../ai-learning-weekly-plan.md#week-16--demo-docs-retro-module-8) | ⚪ 🏁 |
 | 9 — Optional extensions | `module-9-extensions` | — (weekends / optional) | — | ⚪ |
@@ -145,9 +145,9 @@ Folder: [module-5-agents](./module-5-agents/) → 🏁 capstone · Run guide: [m
 | ☐ | D61 | Router prompt (rag/chat/tool, T=0); accuracy on 20 samples |
 | ☐ | D62 | Supervisor sketch delegating to two specialists (design note) |
 
-## Module 6 — Model Context Protocol (MCP) ⚪
+## Module 6 — Model Context Protocol (MCP) 🟢
 
-Folder: `module-6-mcp/` · Syllabus: [Module 6](../ai-learning-curriculum.md#module-6--model-context-protocol-mcp) · Schedule: [Weeks 13–14](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6)
+Folder: [module-6-mcp](./module-6-mcp/) · Run guide: [module README](./module-6-mcp/README.md) · Syllabus: [Module 6](../ai-learning-curriculum.md#module-6--model-context-protocol-mcp) · Schedule: [Weeks 13–14](../ai-learning-weekly-plan.md#week-13--supervisor-first-mcp-server-module-5-6)
 
 | ☐ | Day | Hands-on deliverable (short) |
 |---|-----|------------------------------|

@@ -9,7 +9,7 @@
 | rag-annual-price | yes | searchDocs | 2 |  |
 | rag-shipping | yes | searchDocs | 2 |  |
 | collections-list | yes | listCollections | 2 |  |
-| ticket-create | yes | createTicket | 2 |  |
+| ticket-create | yes | createTicket | 1 |  |
 | rag-warranty-deep | yes | searchDocs | 2 |  |
 | greeting-no-tool | NO | listCollections | 2 | expected no tools, got listCollections |
 | math-no-tool | NO | - | 1 | answer missing "4" |
